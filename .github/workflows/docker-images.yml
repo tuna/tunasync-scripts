@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          all_images='["ftpsync","nix-channels","rubygems-mirror","rustup-mirror","tsumugu","tunasync-scripts"]'
+          all_images='["ftpsync","nix-channels","rubygems-mirror","rustup-mirror","tsumugu","tunasync-scripts","bioc-mirror"]'
           if [ "$EVENT_NAME" = schedule ]; then
             images="$all_images"
           elif [ "$EVENT_NAME" = workflow_dispatch ]; then
@@ -84,6 +84,7 @@ jobs:
                 dockerfiles/rubygems-mirror/*) selected+=("rubygems-mirror") ;;
                 dockerfiles/rustup-mirror/*) selected+=("rustup-mirror") ;;
                 dockerfiles/tsumugu/*) selected+=("tsumugu") ;;
+                dockerfiles/bioc-mirror/*) selected+=("bioc-mirror") ;;
               esac
             done < <(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
             if [ "$global_changed" = true ]; then
